@@ -1,20 +1,25 @@
 # Abaculus
 
-A calculator written entirely in Python.
+A calculator written entirely in Python, with both a command-line and a graphical interface.
 
 *Abaculus* is the Latin word for a small counting board, an ancestor of the abacus. This project is its modern, pure-Python descendant.
 
 ## Features
 
-- Basic arithmetic: addition, subtraction, multiplication, division
+- Basic arithmetic: addition, subtraction, multiplication, division, modulo
 - Exponents and parentheses
 - Correct operator precedence
 - Clear error messages (for example, division by zero or invalid input)
+- Two ways to use it: a command-line interface and a Tkinter GUI
 - No third-party dependencies, only the Python standard library
 
 ## Requirements
 
 - Python 3.8 or newer
+- Tkinter, for the GUI only. It is included with Python on Windows and macOS. On Linux you may need to install it:
+  - Arch: `sudo pacman -S tk`
+  - Debian/Ubuntu: `sudo apt install python3-tk`
+  - Fedora: `sudo dnf install python3-tkinter`
 
 ## Installation
 
@@ -25,11 +30,13 @@ cd Abaculus
 
 ## Usage
 
+### Command line
+
 ```bash
 python main.py
 ```
 
-Example session:
+Example session (type `quit` to exit):
 
 ```
 > 2 + 3 * 4
@@ -42,27 +49,40 @@ Example session:
 Error: division by zero
 ```
 
+### Graphical interface
+
+```bash
+python gui.py
+```
+
+Click the buttons or type on your keyboard. Press Enter to calculate and Escape to clear. Errors appear in red under the display.
+
+(On some systems the command is `python3` instead of `python`.)
+
 ## Project Structure
 
 ```
 Abaculus/
-├── main.py          # Entry point
-├── calculator.py    # Calculation logic
+├── calculator.py    # Calculation logic (shared by both interfaces)
+├── main.py          # Command-line interface
+├── gui.py           # Tkinter graphical interface
 ├── tests/           # Unit tests
+│   └── test_calculator.py
+├── LICENSE
 └── README.md
 ```
 
 ## Running Tests
 
 ```bash
-python -m unittest
+python -m unittest -v
 ```
 
 ## Roadmap
 
+- [x] Graphical interface
 - [ ] Calculation history
 - [ ] Support for more functions (square root, trigonometry)
-- [ ] Graphical interface
 
 ## Contributing
 
